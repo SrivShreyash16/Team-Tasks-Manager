@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project Details | Team Task Manager</title>
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+  <body class="app-shell">
+    <nav id="navbar" class="navbar"></nav>
+    <main class="page-container">
+      <section class="toolbar">
+        <div>
+          <h1 id="projectTitle" class="page-title">Project</h1>
+          <p id="projectDescription" class="page-subtitle">Project description</p>
+        </div>
+        <button id="openTaskModalBtn" class="button" data-admin-only>Create Task</button>
+      </section>
+
+      <div id="projectMessage" class="message hide"></div>
+
+      <section class="split">
+        <article class="card">
+          <div class="card-header">
+            <h2>Overview</h2>
+          </div>
+          <div class="list">
+            <div class="project-item">
+              <strong>Members</strong>
+              <p id="projectMembersCount" class="muted">0</p>
+            </div>
+            <div class="project-item">
+              <strong>Total Tasks</strong>
+              <p id="projectTaskCount" class="muted">0</p>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-header">
+            <h2>Team Members</h2>
+          </div>
+          <div id="memberList" class="list"></div>
+        </article>
+      </section>
+
+      <section class="card" style="margin-top: 24px;">
+        <div class="card-header">
+          <h2>Tasks</h2>
+        </div>
+        <div id="tasksList" class="list"></div>
+      </section>
+    </main>
+
+    <div id="taskModal" class="modal">
+      <div class="modal-card">
+        <div class="card-header">
+          <h2>Create Task</h2>
+          <button id="closeTaskModalBtn" class="button-secondary" type="button">Close</button>
+        </div>
+        <div id="taskFormMessage" class="message hide"></div>
+        <form id="taskForm" class="form-grid">
+          <div class="field">
+            <label for="taskTitle">Task title</label>
+            <input id="taskTitle" name="title" type="text" required />
+          </div>
+          <div class="field">
+            <label for="taskDescription">Description</label>
+            <textarea id="taskDescription" name="description" rows="4" required></textarea>
+          </div>
+          <div class="split">
+            <div class="field">
+              <label for="priority">Priority</label>
+              <select id="priority" name="priority">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="status">Status</label>
+              <select id="status" name="status">
+                <option value="pending" selected>Pending</option>
+                <option value="in-progress">In Progress</option>
+                <option value="completed">Completed</option>
+              </select>
+            </div>
+          </div>
+          <div class="split">
+            <div class="field">
+              <label for="assignedTo">Assign to</label>
+              <select id="assignedTo" name="assignedTo" required></select>
+            </div>
+            <div class="field">
+              <label for="dueDate">Due date</label>
+              <input id="dueDate" name="dueDate" type="date" required />
+            </div>
+          </div>
+          <button id="saveTaskBtn" class="button" type="submit">Create Task</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/common.js"></script>
+    <script src="../js/project-details.js"></script>
+  </body>
+</html>

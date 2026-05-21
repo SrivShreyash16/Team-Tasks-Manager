@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Signup | Team Task Manager</title>
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+  <body>
+    <main class="auth-shell">
+      <section class="auth-card">
+        <div class="brand">
+          <span class="brand-badge">TT</span>
+          <div>
+            <strong>Team Task Manager</strong>
+          </div>
+        </div>
+        <h1 class="page-title">Create your account</h1>
+        <p class="page-subtitle">Set up your admin or member profile and start collaborating.</p>
+        <div id="formMessage" class="message hide"></div>
+        <form id="signupForm" class="form-grid">
+          <div class="field">
+            <label for="name">Full name</label>
+            <input id="name" name="name" type="text" placeholder="Enter your name" required />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@company.com" required />
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" minlength="6" placeholder="Minimum 6 characters" required />
+          </div>
+          <div class="field">
+            <label for="role">Role</label>
+            <select id="role" name="role">
+              <option value="member">Member</option>
+              <option value="admin">Admin</option>
+            </select>
+          </div>
+          <button id="signupBtn" class="button" type="submit">Create Account</button>
+        </form>
+        <p class="auth-footer">Already have an account? <a href="./login.html">Login</a></p>
+      </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/common.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/signup.js"></script>
+  </body>
+</html>

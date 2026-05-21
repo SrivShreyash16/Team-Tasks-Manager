@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Projects | Team Task Manager</title>
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+  <body class="app-shell">
+    <nav id="navbar" class="navbar"></nav>
+    <main class="page-container">
+      <section class="toolbar">
+        <div>
+          <h1 class="page-title">Projects</h1>
+          <p class="page-subtitle">Browse active workspaces and drill into delivery details.</p>
+        </div>
+        <button id="openProjectModalBtn" class="button" data-admin-only>Create Project</button>
+      </section>
+
+      <div id="projectsMessage" class="message hide"></div>
+
+      <section id="projectsList" class="grid"></section>
+    </main>
+
+    <div id="projectModal" class="modal">
+      <div class="modal-card">
+        <div class="card-header">
+          <h2>Create Project</h2>
+          <button id="closeProjectModalBtn" class="button-secondary" type="button">Close</button>
+        </div>
+        <div id="projectFormMessage" class="message hide"></div>
+        <form id="projectForm" class="form-grid">
+          <div class="field">
+            <label for="title">Project title</label>
+            <input id="title" name="title" type="text" required />
+          </div>
+          <div class="field">
+            <label for="description">Description</label>
+            <textarea id="description" name="description" rows="4" required></textarea>
+          </div>
+          <div class="field">
+            <label>Members</label>
+            <div id="projectMembers" class="checkbox-grid"></div>
+          </div>
+          <button id="saveProjectBtn" class="button" type="submit">Create Project</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/common.js"></script>
+    <script src="../js/projects.js"></script>
+  </body>
+</html>
